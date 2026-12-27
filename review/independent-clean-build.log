@@ -1,0 +1,72 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+== RestrictionProduct ==
+'ATG.Slices.contraction_grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.Slices.restriction_grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+== PowerClosure ==
+== VerifiedCore ==
+'ATG.TetrahedronR8.zext_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.TetrahedronR8.weighted_outer_prime_coverage4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.TetrahedronR8.weighted_outer_prime_coverage3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.R8Count.six_cover' depends on axioms: [propext, Quot.sound]
+'ATG.R8Count.exact_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Semantics ==
+'TomovR9.W4_source_formula' depends on axioms: [propext, Quot.sound]
+== Split ==
+'ATG.R8Split.matrix_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATG.R8Split.split_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+== CoreLift ==
+'TomovR9.integralKernelLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TomovR9.integralKernelReductionIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+== CoreCRT ==
+'TomovR9.six_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Tail ==
+'TomovR9.eqMap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TomovR9.tail_saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TomovR9.tail_corank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TomovR9.tail_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TomovR9.matrix_kernel_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TomovR9.inactive_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Contraction ==
+'TomovR9.Contract.left_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TomovR9.Contract.right_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TomovR9.Contract.atomic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TomovR9.Contract.contracted_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TomovR9.Contract.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SidesFromW ==
+'TomovR9.six_sides_from_W3' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Budget ==
+'TomovR9.zero_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TomovR9.support_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TomovR9.split_mod_zero_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Basis ==
+'TomovR9.tail_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TomovR9.outer_ker_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Frame ==
+'TomovR9.rows_vec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TomovR9.row_recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TomovR9.outer_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Six ==
+'TomovR9.sources_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TomovR9.original_slice_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+== GroupGap ==
+'TomovR9.blocks_entry' depends on axioms: [propext, Quot.sound]
+'TomovR9.blocks_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TomovR9.bad_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TomovR9.budget_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TomovR9.grouped_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Embed ==
+'TomovR9.insert_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TomovR9.along_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TomovR9.along_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TomovR9.insert_all_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TomovR9.restrict_compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+== AllPowers ==
+'TomovR9.compressed_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TomovR9.tomov_all_positive_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Limit ==
+'TomovR9.attains_subrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TomovR9.tomov_subrank_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TomovR9.relative_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TomovR9.tomov_limsup_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TomovR9.tomov_not_tendsto_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checks passed.

@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{colorlinks=true,urlcolor=black,linkcolor=black,
+pdftitle={A uniform deficit in the integral subrank of powers of a weighted tetrahedron},
+pdfauthor={SOLIDLUSION},
+pdfsubject={An answer to the first question in Tomov section 9.3},
+pdfkeywords={integral subrank, Kronecker powers, tetrahedral tensor}}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tr}{^{\mathsf T}}\newcommand{\Qz}{Q_{\Z}}
+\newcommand{\boxn}{\boxtimes}
+\title{\vspace{-1.5em}A uniform deficit in the integral subrank of powers of a weighted tetrahedron}
+\author{SOLIDLUSION\\\small AI-assisted research note}\date{27 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For the weighted tetrahedral tensor $W$ with opposite-edge weights $2,3,5$, we prove
+$\Qz(W^{\boxn n})\le 3^n-\lceil 3^n/49\rceil$ for every $n\ge1$.
+This gives a negative answer to the convergence-to-one question in
+Tomov, \S9.3, without changing the known $n$th-root limit $3$. The argument
+isolates a single tensor factor, uses a split integer quotient to retain enough
+tail coordinates at three primes simultaneously, and counts the lost dimensions.
+The statement for the fixed tensor and all positive powers has been checked in Lean~4. No optimality of the numerical constant is asserted.
+\end{abstract}
+\section{The question}
+For a three-tensor over $\Z$, let $\Qz$ be the largest $m$ such that three
+integer linear maps carry it to $\Delta_m=\sum_{i=1}^m e_i\otimes e_i\otimes e_i$.
+The symbol $\boxn$ groups corresponding axes of a tensor product.
+In Tomov's example [1, \S7], the three factors are indexed by four vertices,
+six edges and four faces. A face is indexed by its omitted vertex. For an edge
+$e=ij$ with complementary edge $\bar e=k\ell$, orient its unweighted middle
+slice $M_e=\pm(e_i-e_j)(e_k-e_\ell)\Tr$ as in [1, (7.1)].
+The six slices of $W$ are $w_eM_e$, with $w_{01}=w_{23}=2$,
+$w_{02}=w_{13}=3$ and $w_{03}=w_{12}=5$.
+Persistent integral gaps for other tensor families are discussed in [1, \S7];
+our claim concerns this particular tensor. Theorem 7.7 and Corollary 7.5 of [1]
+distinguish a finite-power gain from the root-growth rate. The question in \S9.3 is whether the \emph{fraction} of the
+full dimension tends to one.
+\begin{thm}\label{thm:main}
+For $n\ge1$, write $N=3^n$. Then
+\[
+       \Qz(W^{\boxn n})\le N-\left\lceil N/49\right\rceil,\qquad
+       \limsup_{n\to\infty}\frac{\Qz(W^{\boxn n})}{3^n}\le\frac{48}{49}.
+\]
+\end{thm}
+This excludes convergence to one; it does not establish that the quotient
+has a limit. The known values $2$ and $8$ at $n=1,2$ both attain the
+displayed integral upper bound at those individual degrees.
+\section{A property of one factor}
+The outer lattices spanned by the slices lie in the zero-sum lattice of
+$\Z^4$. Retain the first three coordinates; append the negative of their
+sum to invert this operation on that lattice. Both maps are integral.
+If $E$ denotes this four-by-three inclusion, then
+$W_e=E A_eE\Tr$ where $A_e$ is the compressed weighted slice.
+Their powers enjoy the same identity with $E^{\otimes n}$. Thus an upper
+bound for all integral restrictions of the compressed power applies to $W$.
+\begin{lem}\label{lem:one}
+If $xy\Tr$, for $x,y\in\Z^3$, lies in the integer span of the six $A_e$,
+some $p\in\{2,3,5\}$ divides all its entries.
+\end{lem}
+\begin{proof}
+The rank-one direction argument is Tomov\textquoteright s [1, Lemma 7.1]; we recall it to keep track of the integral multiplier. The zero case is immediate. In four coordinates the product has zero diagonal.
+The zero-sum extensions of $x$ and $y$ have disjoint nonempty supports;
+each support contains at least two entries, so the supports are complementary
+pairs with entries of opposite sign and equal magnitude. The product is
+$qM_e$ for an integer $q$. The only rational relation on the six $M_f$ is
+$\sum_f M_f=0$ [1, (7.1) and the following argument]. Hence the prescription
+$M_e\mapsto1$, $M_{\bar e}\mapsto-1$, and $M_f\mapsto0$ otherwise defines a
+rational linear functional on their span. Apply it to
+$qM_e=\sum_f c_fw_fM_f$, with $c_f\in\Z$. As $w_e=w_{\bar e}$, this yields
+$q=w_e(c_e-c_{\bar e})$. Its prime divisor $w_e$ divides the compressed
+product as well.
+\end{proof}
+\section{From an arbitrary restriction to six sets}
+Set $D=3^{n-1}$, so $N=3D$. On separating one factor, the middle
+slices have the form $A_e\otimes B_j$, with $B_j$ integer $D$-square
+matrices. We will use no additional property of the $B_j$.
+For any restriction to $\Delta_m$, the outer matrices $X,Z$ have size
+$m\times N$. For each output label $i$, an unrestricted integral combination
+$M_i=\sum_{e,j}c_{i,e,j}A_e\otimes B_j$ satisfies
+$XM_i Z\Tr=e_i e_i\Tr$. In particular, for
+\[
+ T=\sum_i M_i,\qquad U=TZ\Tr,\qquad V=T\Tr X\Tr
+\]
+one has $XU=ZV=I_m$. Thus $m\le N$, and the integer kernels of $X,Z$
+are free direct summands of rank $k=N-m$.
+For an integer row $\alpha\in(\Z^D)^*$ write $C_\alpha=I_3\otimes\alpha$.
+Call it left-admissible if $C_\alpha UX=C_\alpha$, and use $VZ$ for the
+right-hand condition. These are additive groups of rows.
+For every left-admissible $\alpha$ and right-admissible $\beta$,
+\[
+ C_\alpha M_i C_\beta\Tr
+  =(C_\alpha Ue_i)(C_\beta Ve_i)\Tr
+  =\sum_e\left(\sum_j c_{i,e,j}\,\alpha B_j\beta\Tr\right)A_e .
+\]
+This is an identity over $\Z$ for arbitrary coupled middle coefficients,
+not a rational-span argument.
+Fix $i$ and let $L_i,R_i\le\Z^3$ be the images of the admissible rows
+on the left and right, respectively. Lemma~\ref{lem:one} applies to
+every $x\in L_i,y\in R_i$. If neither side vanished identically at any
+of the three primes, there would be vectors $x_p\in L_i$, $y_p\in R_i$
+nonzero modulo their indicated prime. Then
+$x=15x_2+10x_3+6x_5$ and $y=15y_2+10y_3+6y_5$ are nonzero as vectors
+at all three primes. Over each field $\F_p$ a nonzero coordinate of each
+gives a nonzero entry of $xy\Tr$. This is a contradiction. Consequently
+the six sets of labels indexed by prime and side, consisting of labels for
+which the whole corresponding image vanishes modulo that prime, cover
+all $m$ labels.
+\section{The budget at each prime}
+We show that each set has size at most $8k$. Consider the left side.
+Take an integral basis of $\ker X$ and express every basis vector in its
+three $D$-coordinate blocks. Let $A\subseteq(\Z^D)^*$ be the
+annihilator of these $3k$ blocks. The pairing defines a map
+$f:(\Z^D)^*\to\Z^{3k}$ with kernel $A$. Its integer image, a subgroup
+of a free abelian group, is free. The exact sequence with quotient
+$\operatorname{im} f$ therefore splits over $\Z$. In particular
+$a=\rank A\ge D-3k$. This step is not an appeal to preservation of rank
+under reduction of arbitrary integer equations.
+Choose a basis of $A$ and form the $a\times D$ matrix $P$ with those
+basis rows. Because $A$ is a direct summand, the embedding $P\Tr$
+has an integral left inverse; transposing gives an integral $E'$ with
+$PE'=I_a$. Each row of $P$ is admissible: its three blockwise evaluations
+kill $\ker X$, and $\operatorname{im}(I-UX)\subseteq\ker X$.
+Put $H=I_3\otimes P$, $G=I_3\otimes E'$. Then $HUX=H$ and $HG=I_{3a}$,
+so
+\[
+                (HU)(XG)=I_{3a}.
+\]
+The same identity holds over each $\F_p$. A left-inactive label gives a
+zero column in $HU\bmod p$, since every basis row is admissible.
+The standard basis vectors at these distinct columns are independent in
+the kernel of the split surjection $\F_p^m\to\F_p^{3a}$.
+Their number is at most
+\[
+                    m-3a\le (3D-k)-3(D-3k)=8k.
+\]
+The argument for the right side is identical. The union bound gives
+$m\le48k$; substituting $N=m+k$ yields $k\ge\lceil N/49\rceil$.
+This proves Theorem~\ref{thm:main}. \hfill$\square$
+
+\paragraph{Scope.} The estimate is for powers of one explicit tensor. It is
+not a classification of all integral tensors, a rate of convergence to a
+particular limit, or an optimal constant. An independent proof audit and a
+bibliographic priority check are separate from type-checking.
+
+\paragraph{Formal verification and disclosure.}
+The accompanying source represents a tensor by its integer middle slices.
+The predicate \texttt{RestrictsDiagonal} quantifies independently over all
+three integer matrices, without a product, unimodularity or sparsity
+assumption. The identity \texttt{W4\_source\_formula} checks the signed
+coefficients $(2,-3,5,5,-3,2)$ against the six oriented edge--complement
+products in the order $01,02,03,12,13,23$. The function
+\texttt{integralSubrank} takes the supremum over all attainable diagonal
+sizes; a separate lemma shows this maximum is attained.
+The declarations \texttt{tomov\_all\_positive\_powers} and
+\texttt{tomov\_not\_tendsto\_one} prove the all-degree numerical estimate
+and the literal negation of convergence to one. Verification used Lean 4.19.0
+and the pinned Mathlib revision in the release; only the ordinary Lean
+principles of propositional extensionality, classical choice and quotient
+soundness occur in the final axiom report. This research was initiated and released by SOLIDLUSION. The manuscript and proof scripts
+were prepared with substantial AI assistance and independently checked by another AI reviewer. No human peer review or absolute priority is claimed. The paper is licensed under CC BY 4.0.
+
+\begin{thebibliography}{1}
+\bibitem{tomov} L. P. Tomov, \emph{Arithmetic tensor geometry and algebraic topology:
+How divisibility counts encode a triangulated surface}, v1, 22 December 2026.
+\href{https://hexagonmath.org/2612.06018v1}{Hexagon 2612.06018v1};
+\S\S7.1, 9.3 and Appendix O.
+\end{thebibliography}
+\end{document}
